@@ -1,67 +1,61 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Viral Rebuilt: our work</title>
-<meta name="description" content="Short 3D videos, product films and websites for small businesses.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Viral Rebuilt: videos, posters, websites and apps</title>
+<meta name="description" content="3D videos, video edits, posters, websites and apps for small shops. Pick what you sell and see samples."><meta property="og:image" content="https://so-harsh.github.io/viral-rebuilt/media/poster_cake.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap"><script src="shops.js"></script>
 <style>
-:root{--ink:#1b1420;--paper:#fff;--yel:#ffdf2e;--coral:#d9594c;--teal:#2f9a90;--plum:#76235c;--road:#7d8389}
-*{box-sizing:border-box;margin:0}
-body{font:400 18px/1.5 Archivo,Arial,sans-serif;color:var(--ink);background:var(--paper)}
-a{color:inherit}a:focus-visible,button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
-h1,h2,h3{font-weight:900;font-stretch:112%;line-height:1.04;text-wrap:balance}
-h1{font-size:clamp(2.5rem,10.5vw,6.2rem);letter-spacing:-.02em}
-h2{font-size:clamp(1.9rem,6vw,3.4rem);letter-spacing:-.015em}
-h3{font-size:1.35rem}
-.w{max-width:1160px;margin:auto;padding:0 20px}
-.hero{background:var(--teal);color:#fff;padding:22px 0 0;overflow:hidden}
-.top{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:9vw}
-.hero p{max-width:33ch;font-size:1.2rem;margin:20px 0 26px}
-.btn{display:inline-block;background:var(--yel);color:var(--ink);font-weight:800;padding:15px 24px;border-radius:10px;text-decoration:none}
-.btn:hover{background:#fff}
-.in{display:grid;gap:36px}
-.in video{width:min(78vw,340px);margin:0 auto -90px;border-radius:22px 22px 0 0;display:block}
-section{padding:76px 0}
-.make{display:grid;margin-top:30px;border-top:3px solid var(--ink)}
-.make div{padding:22px 0;border-bottom:1px solid #cfc8d2;display:grid;gap:4px}
-.films{background:var(--ink);color:#fff}
-.films .note{max-width:52ch;margin-top:14px;color:#ded6e2}
-.row{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 14px;margin-top:34px}
-.f button{all:unset;cursor:pointer;display:block;position:relative;border-radius:14px;overflow:hidden;width:100%;aspect-ratio:9/16;background:var(--c)}
-.f video{width:100%;height:100%;object-fit:cover;display:block}
-.f span{position:absolute;left:10px;bottom:10px;background:var(--yel);color:var(--ink);font-weight:800;font-size:.85rem;padding:5px 11px;border-radius:7px}
-.f h3{margin-top:12px;font-size:1.1rem}.f p{font-size:.95rem;color:#ded6e2}
-.site{display:grid;gap:28px;align-items:center}
-.site img{width:100%;border-radius:14px;display:block;border:1px solid #cfc8d2}
-.site p{margin:14px 0 20px;max-width:46ch}
-.steps{background:var(--yel)}
-.steps ol{list-style:none;padding:0;display:grid;gap:26px;margin-top:34px;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;font-size:1.1rem}
-.steps li:before{content:counter(s);font-weight:900;font-size:2.2rem;line-height:1}
-.end{background:var(--coral);color:var(--ink)}
-.end p{max-width:44ch;margin:16px 0 26px;font-size:1.15rem}
-.end .btn{background:var(--ink);color:#fff}.end .btn:hover{background:#fff;color:var(--ink)}
-.end small{display:block;margin-top:34px;font-size:1rem}
-@media(min-width:800px){.in{grid-template-columns:1.35fr .65fr;align-items:end}.in>div{padding-bottom:80px}.top{margin-bottom:56px}
-.make div{grid-template-columns:1fr 1.6fr}.row{grid-template-columns:repeat(4,1fr)}.site{grid-template-columns:1.3fr 1fr}.steps ol{grid-template-columns:repeat(2,1fr);gap:34px 50px}section{padding:110px 0}}
+:root{--ink:#1b1420;--yel:#ffdf2e;--coral:#d9594c;--teal:#2f9a90;--plum:#76235c;--road:#7d8389;--field:#f3b4b0;--fi:#45101a;--btn:#8e1522;--on:#fff}
+*{box-sizing:border-box;margin:0}body{font:400 18px/1.5 Archivo,Arial,sans-serif;color:var(--ink);background:#fff}a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible+i{outline:4px solid currentColor;outline-offset:3px}
+h1,h2,h3{font-weight:900;font-stretch:112%;line-height:1.04;text-wrap:balance}h1{font-size:clamp(2.7rem,9.5vw,7rem);letter-spacing:-.025em}h2{font-size:clamp(1.9rem,6vw,3.4rem);letter-spacing:-.015em}h3{font-size:1.15rem}
+.w{max-width:1240px;margin:auto;padding:0 20px}section{padding:72px 0}img,video{display:block;width:100%}
+.btn{display:inline-block;background:var(--btn);color:var(--on);font-weight:800;padding:15px 24px;border-radius:10px;text-decoration:none}
+.show{background:var(--field);color:var(--fi);transition:background .45s,color .45s;padding:20px 0 70px}
+.top{display:flex;justify-content:space-between;font-weight:800;margin-bottom:clamp(28px,5vw,56px)}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 14px}.pick button{font:800 1.08rem Archivo,Arial;color:inherit;background:none;border:3px solid currentColor;border-radius:10px;padding:12px 18px;cursor:pointer}.pick [aria-pressed=true]{background:var(--btn);color:var(--on);border-color:var(--btn)}
+.lead{max-width:56ch;min-height:3em}
+.stage{display:grid;gap:34px;margin-top:30px}.stage h3{margin:14px 0 2px}.stage p{font-size:1rem;max-width:38ch}
+.poster img{aspect-ratio:4/5;object-fit:cover;border:3px solid var(--fi)}.web>a{display:block;border:3px solid var(--fi);border-radius:10px;overflow:hidden;background:#fff}.web>a:before{content:"";display:block;height:22px;background:radial-gradient(circle at 14px 11px,var(--fi) 4px,#0000 4.5px),radial-gradient(circle at 30px 11px,var(--fi) 4px,#0000 4.5px),radial-gradient(circle at 46px 11px,var(--fi) 4px,#0000 4.5px),#fff}
+.phone iframe{width:100%;max-width:330px;height:610px;border:9px solid var(--ink);border-radius:34px;background:#fff;display:block}.vid video{border-radius:16px;aspect-ratio:9/16;object-fit:cover;max-width:330px}
+.make{display:grid;margin-top:28px;border-top:3px solid}.make div{padding:20px 0;border-bottom:1px solid #cfc8d2;display:grid;gap:4px}.make h3{font-size:1.35rem}
+.films{background:var(--ink);color:#fff}.note{max-width:54ch;margin-top:14px}.films .note,.films p{color:#ded6e2}
+.row{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 14px;margin-top:32px}.f button{all:unset;cursor:pointer;display:block;position:relative;border-radius:14px;overflow:hidden;width:100%;aspect-ratio:9/16;background:var(--c)}.f button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.f video{height:100%;object-fit:cover}.f span{position:absolute;left:10px;bottom:10px;background:var(--yel);color:var(--ink);font-weight:800;font-size:.9rem;padding:5px 11px;border-radius:7px}.f h3{margin-top:12px}.f p{font-size:.98rem}
+.two{display:grid;gap:30px;align-items:center}.two p{margin:14px 0 20px;max-width:46ch}
+.ba{position:relative;overflow:hidden;aspect-ratio:4/5;max-height:640px;width:100%}.ba img{position:absolute;inset:0;height:100%;object-fit:cover}.ba .a{clip-path:inset(0 0 0 var(--x,50%))}.ba i{position:absolute;inset:0 auto 0 var(--x,50%);width:4px;background:#fff;color:#fff}.ba i:after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fff}.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}.ba b{position:absolute;bottom:14px;color:#fff;background:#0009;padding:4px 10px;border-radius:6px}
+.site img{border-radius:14px;border:1px solid #cfc8d2}.site .btn,.end .btn{background:var(--ink);color:#fff}
+.steps{background:var(--yel)}.steps ol{list-style:none;padding:0;display:grid;gap:26px;margin-top:32px;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;font-size:1.1rem}.steps li:before{content:counter(s);font-weight:900;font-size:2.2rem;line-height:1}
+.end{background:var(--coral)}.end p{max-width:44ch;margin:16px 0 26px;font-size:1.15rem}.end small{display:block;margin-top:34px;font-size:1rem}
+@media(min-width:900px){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) 310px;align-items:start;gap:30px}.stage.v{grid-template-columns:280px minmax(0,1.5fr) 310px}.stage.v .poster{grid-column:1/2}.make div{grid-template-columns:1fr 1.7fr}.row{grid-template-columns:repeat(4,1fr)}.two{grid-template-columns:1fr 1fr;gap:56px}.site{grid-template-columns:1.3fr 1fr}.steps ol{grid-template-columns:repeat(2,1fr);gap:34px 50px}section{padding:104px 0}.show{padding:22px 0 90px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header class="hero"><div class="w"><div class="top"><span>Viral Rebuilt</span><a href="https://www.instagram.com/viral_rebuilt">Instagram</a></div>
-<div class="in"><div><h1>Your product, moving in 3D</h1><p>We make short 3D videos and simple websites for small shops and new brands.</p>
-<a class="btn" href="mailto:viralrebuilt@gmail.com?subject=A%20video%20for%20my%20business">Write to us</a></div>
-<video src="media/tape_measure.mp4" poster="media/tape_measure.jpg" muted loop autoplay playsinline aria-label="3D tape measure hooked on a wooden block"></video></div></div></header>
-<section><div class="w"><h2>What we make</h2><div class="make">
-<div><h3>Product video</h3><p>8 to 20 seconds. Your product floats, opens, comes apart or gets a splash. For reels and your shop page.</p></div>
-<div><h3>Short ad or story</h3><p>20 to 45 seconds, with a script, a voice and words on the screen.</p></div>
-<div><h3>Website</h3><p>One fast page for the phone, with your prices, a map and a WhatsApp button.</p></div>
-<div><h3>Web app</h3><p>For example a login for members, with their plans.</p></div></div></div></section>
-<section class="films"><div class="w"><h2>Four of our videos</h2><p class="note">We made these for our own page, @viral_rebuilt. They are not client work. Tap one to play it.</p><div class="row">
-<div class="f" style="--c:var(--coral)"><button aria-label="Play the pen cap video"><video src="media/pencap.mp4" poster="media/pencap.jpg" muted loop playsinline preload="none"></video><span>Play</span></button><h3>Pen cap</h3><p>Why there is a hole in it</p></div>
-<div class="f" style="--c:var(--teal)"><button aria-label="Play the tape measure video"><video src="media/tape_measure.mp4" poster="media/tape_measure.jpg" muted loop playsinline preload="none"></video><span>Play</span></button><h3>Tape measure</h3><p>Why the metal end moves</p></div>
-<div class="f" style="--c:var(--plum)"><button aria-label="Play the coin video"><video src="media/coin.mp4" poster="media/coin.jpg" muted loop playsinline preload="none"></video><span>Play</span></button><h3>Coin</h3><p>Silver and gold, up close</p></div>
-<div class="f" style="--c:var(--road)"><button aria-label="Play the manhole video"><video src="media/manhole.mp4" poster="media/manhole.jpg" muted loop playsinline preload="none"></video><span>Play</span></button><h3>Manhole cover</h3><p>What happens when a square one turns</p></div>
-</div></div></section>
-<section><div class="w site"><img src="media/elitefit.jpg" alt="First screen of the Elite Fitness website"><div><h2>Elite Fitness</h2><p>A gym in Modamidipalle, Andhra Pradesh. We worked on its website with prices, a map and free trial booking on WhatsApp, and on the app where members see their workout and diet plans.</p><a class="btn" href="https://theelitefit.in">Open the website</a></div></div></section>
-<section class="steps"><div class="w"><h2>How it works</h2><ol><li>You send photos of your product and one wish.</li><li>We show you one still picture of the look.</li><li>You say yes, or tell us what to change.</li><li>You get the finished video, ready for your phone and Instagram.</li></ol></div></section>
-<section class="end"><div class="w"><h2>Tell us what you sell</h2><p>One photo and one sentence are enough to start. We answer with an idea made for you.</p><a class="btn" href="mailto:viralrebuilt@gmail.com?subject=A%20video%20for%20my%20business">viralrebuilt@gmail.com</a>
-<small><a href="https://www.instagram.com/viral_rebuilt">Instagram</a> &nbsp; <a href="https://www.youtube.com/@ViralRebuilt">YouTube</a></small></div></section>
-<script>document.querySelectorAll('.f button').forEach(b=>b.onclick=()=>{const v=b.firstElementChild,s=b.lastElementChild;if(v.paused){v.play();s.textContent='Pause'}else{v.pause();s.textContent='Play'}});
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector('.hero video').pause()</script></body></html>
+<header class="show" id="show"><div class="w"><div class="top"><span>Viral Rebuilt</span><a href="https://www.instagram.com/viral_rebuilt">Instagram</a></div>
+<h1>What do you sell?</h1><div class="pick" id="pick" role="group" aria-label="Choose a kind of shop"></div><p class="lead" id="lead" aria-live="polite"></p>
+<div class="stage" id="stage"></div></div></header>
+<section><div class="w"><h2>What we make for you</h2><div class="make">
+<div><h3>3D video</h3><p>Your product floats, opens or comes apart. 8 to 20 seconds, for reels and your shop page.</p></div>
+<div><h3>Video edit</h3><p>Send the clips from your phone. We cut them to the music, correct the colour and add your name.</p></div>
+<div><h3>Poster</h3><p>For offers, festivals and new products. Ready for Instagram, WhatsApp and print.</p></div>
+<div><h3>Simple website</h3><p>One fast page with your products, prices, a map and a WhatsApp button.</p></div>
+<div><h3>3D website</h3><p>Something opens or moves while people scroll. <a href="shop.html?s=cake">Try the cake</a> or <a href="shop.html?s=rooms">pull the line in the living room</a>.</p></div>
+<div><h3>App</h3><p>Orders, bookings or a login for members, on any phone.</p></div></div></div></section>
+<section class="films"><div class="w"><h2>Four of our 3D videos</h2><p class="note">We made these for our own page, @viral_rebuilt. They are not client work. Tap one to play it.</p><div class="row" id="films"></div></div></section>
+<section><div class="w two"><div class="ba" id="ba"><img src="media/raw.jpg" alt="Kitchen clip before colour correction"><img class="a" src="media/graded.jpg" alt="The same clip after colour correction"><input type="range" min="0" max="100" value="50" aria-label="Move between before and after"><i></i><b style="left:14px">Before</b><b style="right:14px">After</b></div><div><h2>Same clip, better light</h2><p>Drag the line. We make the shadows deeper and the fire warmer, so the food looks as good as it does in the shop.</p><p>This is a free stock clip. With your own clips it works the same way.</p></div></div></section>
+<section style="padding-top:0"><div class="w two site"><img loading="lazy" src="media/elitefit.jpg" alt="First screen of the Elite Fitness website"><div><h2>Elite Fitness, a real gym</h2><p>In Modamidipalle, Andhra Pradesh. We worked on its website with prices, a map and free trial booking on WhatsApp, and on the app where members see their workout and diet plans.</p><a class="btn" href="https://theelitefit.in">Open the website</a></div></div></section>
+<section class="steps"><div class="w"><h2>How it works</h2><ol><li>You send photos of your product and one wish.</li><li>We show you one still picture of the look.</li><li>You say yes, or tell us what to change.</li><li>You get it finished, ready for your phone and Instagram.</li></ol></div></section>
+<section class="end"><div class="w"><h2>Your shop is not in the list?</h2><p>Clinics, schools, salons, hardware, farms: tell us what you sell. One photo and one sentence are enough, and we answer with an idea made for you.</p><a class="btn" href="mailto:viralrebuilt@gmail.com?subject=An%20idea%20for%20my%20business">viralrebuilt@gmail.com</a>
+<small><a href="https://www.instagram.com/viral_rebuilt">Instagram</a> &nbsp; <a href="https://www.youtube.com/@ViralRebuilt">YouTube</a></small><small>The five shops on this page are invented. Photos and clips: Unsplash and Pexels.</small></div></section>
+<script>
+const $=i=>document.getElementById(i),q=document.documentElement.style,K=Object.keys(SHOPS);
+$('pick').innerHTML=K.map(k=>`<button data-k="${k}">${SHOPS[k].pick}</button>`).join('');
+function show(k){const s=SHOPS[k];q.setProperty('--field',s.field);q.setProperty('--fi',s.ink);q.setProperty('--btn',s.btn);q.setProperty('--on',s.on);
+[...$('pick').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));
+$('lead').textContent=`${s.name} is an invented ${s.kind}. This is what we could make for a real one: ${s.video?'a video, ':''}a poster, a website and an app.`;
+$('stage').className='stage'+(s.video?' v':'');
+$('stage').innerHTML=(s.video?`<div class="vid"><video src="media/${s.video}" poster="media/${s.video.replace('mp4','jpg')}" controls playsinline preload="none"></video><h3>Video</h3><p>About 10 seconds, for reels.</p></div>`:'')+
+`<div class="poster"><img src="media/poster_${k}.jpg" alt="Sample poster for ${s.name}"><h3>Poster</h3><p>For Instagram, WhatsApp and the shop window.</p></div>
+<div class="web"><a href="shop.html?s=${k}"><img src="media/web_${k}.jpg" alt="Sample website for ${s.name}"></a><h3>Website</h3><p>${{cake:'The 3D cake opens when you scroll.',rooms:'Pull the line and the drawing becomes the room.'}[k]||'One page with products, prices and one clear button.'} <a href="shop.html?s=${k}">Open it</a></p></div>
+<div class="phone"><iframe src="app.html?s=${k}" title="Sample app for ${s.name}" loading="lazy"></iframe><h3>App</h3><p>It works. Try to ${s.ask.toLowerCase()}.</p></div>`}
+$('pick').onclick=e=>{const k=e.target.dataset.k;if(k){show(k);history.replaceState(null,'','#'+k)}};show(SHOPS[location.hash.slice(1)]?location.hash.slice(1):'cake');
+$('films').innerHTML=[['pencap','Pen cap','Why there is a hole in it','coral'],['tape_measure','Tape measure','Why the metal end moves','teal'],['coin','Coin','Silver and gold, up close','plum'],['manhole','Manhole cover','What happens when a square one turns','road']].map(f=>`<div class="f" style="--c:var(--${f[3]})"><button aria-label="Play the ${f[1].toLowerCase()} video"><video src="media/${f[0]}.mp4" poster="media/${f[0]}.jpg" muted loop playsinline preload="none"></video><span>Play</span></button><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
+document.querySelectorAll('.f button').forEach(b=>b.onclick=()=>{const v=b.firstElementChild,s=b.lastElementChild;if(v.paused){v.play();s.textContent='Pause'}else{v.pause();s.textContent='Play'}});
+$('ba').querySelector('input').oninput=e=>$('ba').style.setProperty('--x',e.target.value+'%');
+</script></body></html>
