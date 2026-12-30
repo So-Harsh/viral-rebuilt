@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Sample website</title>
-<script src="shops.js"></script><script>document.write('<link rel="stylesheet" href="'+FONTS+'">')</script>
+<script src="shops.js?v=3"></script><script>document.write('<link rel="stylesheet" href="'+FONTS+'">')</script>
 <style>
 *{box-sizing:border-box;margin:0}body{font:400 17px/1.5 Figtree,Arial,sans-serif;color:var(--ink);background:var(--field)}
 h1,h2,.logo{font-family:var(--f),Georgia,serif;font-weight:var(--fw,400);line-height:1.06;text-wrap:balance}
@@ -35,7 +35,7 @@ const top_=k=='cake'?`<div class="track"><div class="stick"><div class="t">${nav
 :nav+`<div class="hero"><div><h1>${s.h}</h1><p>${s.sub}</p>${btn}</div><div class="pic"><img src="${s.hero}" alt=""></div></div>`;
 document.getElementById('app').innerHTML=top_+`<section class="list"><h2>${s.list}</h2><div class="grid">${s.items.map(i=>`<div><img loading="lazy" src="${i[2]}" alt="${i[0]}"><h3>${i[0]}</h3><p>${i[3]}</p><b>${i[1]}</b></div>`).join('')}</div></section><section class="end"><h2>${s.ask}</h2><p>${s.end}</p>${btn}</section>`;
 if(k=='rooms'){const e=document.querySelector('.ba');e.querySelector('input').oninput=v=>e.style.setProperty('--x',v.target.value+'%')}
-if(k=='cake'){const N=17,c=document.querySelector('canvas'),x=c.getContext('2d'),t=document.querySelector('.track'),L=[...document.querySelectorAll('.lab')],im=[];let last=-1;
-const draw=()=>{const r=t.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),q=Math.min(1,p*1.25),f=Math.round(q*(N-1));let i=im[f];if(i&&i.complete&&i.naturalWidth&&f!=last){x.clearRect(0,0,560,770);x.drawImage(i,0,0);last=f}L.forEach((l,j)=>l.classList.toggle('on',p>.3+j*.2&&p<.5+j*.2+(j==2?.4:0)))};
-for(let i=0;i<N;i++){im[i]=new Image;im[i].onload=()=>requestAnimationFrame(draw);im[i].src='media/cake/'+String(i).padStart(2,'0')+'.webp'}addEventListener('scroll',()=>requestAnimationFrame(draw),{passive:true});addEventListener('resize',draw)}
+if(k=='cake'){const N=40,c=document.querySelector('canvas'),x=c.getContext('2d'),t=document.querySelector('.track'),L=[...document.querySelectorAll('.lab')],im=[];let last=-1;
+const draw=()=>{const r=t.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),q=Math.min(1,p*1.2),f=Math.round(q*(N-1));let i=im[f];if(i&&i.complete&&i.naturalWidth&&f!=last){x.clearRect(0,0,560,770);x.drawImage(i,0,0);last=f}L.forEach((l,j)=>l.classList.toggle('on',p>.3+j*.2&&p<.5+j*.2+(j==2?.4:0)))};
+for(let i=0;i<N;i++){im[i]=new Image;im[i].onload=()=>requestAnimationFrame(draw);im[i].src='media/cake/'+String(i).padStart(2,'0')+'.webp?v=3'}addEventListener('scroll',()=>requestAnimationFrame(draw),{passive:true});addEventListener('resize',draw)}
 </script></body></html>
