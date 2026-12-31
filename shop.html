@@ -1,41 +1,45 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Sample website</title>
-<script src="shops.js?v=3"></script><script>document.write('<link rel="stylesheet" href="'+FONTS+'">')</script>
+<script src="shops.js?v=7"></script><script>document.write('<link rel="stylesheet" href="'+FONTS+'">')</script>
 <style>
 *{box-sizing:border-box;margin:0}body{font:400 17px/1.5 Figtree,Arial,sans-serif;color:var(--ink);background:var(--field)}
-h1,h2,.logo{font-family:var(--f),Georgia,serif;font-weight:var(--fw,400);line-height:1.06;text-wrap:balance}
-h1{font-size:clamp(2.3rem,7vw,5rem)}h2{font-size:clamp(1.8rem,5vw,3rem)}img{display:block;width:100%}
+h1,h2,.logo,.sc b{font-family:var(--f),Georgia,serif;font-weight:var(--fw,400);line-height:1.02;text-wrap:balance}h2{font-size:clamp(1.9rem,5vw,3.2rem)}img{display:block;width:100%}
 .note{background:#fff;color:#222;font-size:.9rem;padding:9px 18px}.note a{color:#222;font-weight:700}
-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 5vw}.logo{font-size:1.5rem}
-.btn{background:var(--btn);color:var(--on);font:700 1rem Figtree,Arial,sans-serif;border:0;border-radius:var(--r);padding:14px 22px;text-decoration:none;display:inline-block;cursor:pointer}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.hero{display:grid;gap:28px;padding:3vh 5vw 60px}.hero p{max-width:40ch;font-size:1.15rem;margin:18px 0 24px}.hero .pic{overflow:hidden;border-radius:var(--pr)}.hero .pic img{aspect-ratio:4/5;object-fit:cover}
-/* cake: scroll opens it */
-.track{height:340vh}.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr;padding:0 5vw}
-.stick canvas{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:64vh;height:64svh;aspect-ratio:560/770}
-.stick .t{position:relative;padding-top:2vh}.stick p{max-width:38ch;margin-top:12px}.stick h1{font-size:clamp(2rem,6vw,4.6rem);max-width:12ch}
-.lab{position:absolute;left:5vw;bottom:3vh;background:var(--btn);color:#fff;padding:9px 14px;border-radius:6px;font-weight:700;opacity:0;transition:opacity .25s}.lab.on{opacity:1}
-/* rooms: pull the line */
-.ba{position:relative;aspect-ratio:4/5;max-height:78vh;overflow:hidden;width:100%}.ba img{position:absolute;inset:0;height:100%;object-fit:cover}.ba .a{clip-path:inset(0 0 0 var(--x,50%))}.ba i{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;margin-left:-2px;background:var(--btn)}
-.ba i:after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--btn);border:4px solid #fff}
-.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}.ba input:focus-visible+i{outline:3px solid var(--ink)}
-.list{padding:60px 5vw;background:var(--paper);color:var(--pink)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 14px;margin-top:28px}
-.grid img{aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}.grid h3{font-size:1.08rem;margin-top:10px;line-height:1.25}.grid p{font-size:.95rem}.grid b{display:block}
-.end{padding:64px 5vw 80px}.end p{margin:14px 0 24px;max-width:44ch}
-@media(min-width:820px){.hero{grid-template-columns:1.1fr .9fr;align-items:center;min-height:86vh}.grid{grid-template-columns:repeat(4,1fr);gap:22px}.stick{display:block}.stick .t{width:46%;padding-top:9vh}.stick canvas{left:auto;right:6vw;transform:none;height:88vh}.lab{bottom:12vh}
-.cafe .grid{grid-template-columns:repeat(2,1fr)}.cafe .grid>div{display:grid;grid-template-columns:150px 1fr;gap:0 20px;align-content:center}.cafe .grid img{grid-row:1/5;aspect-ratio:1}.cafe .grid h3{align-self:end}}
+.btn{background:var(--btn);color:var(--on);font:700 1rem Figtree,Arial,sans-serif;border:0;border-radius:var(--r);padding:14px 22px;text-decoration:none;display:inline-block}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.track{height:520vh}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+nav{position:absolute;z-index:4;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 5vw}.logo{font-size:1.45rem}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.sc{position:absolute;z-index:3;left:5vw;right:5vw;opacity:0;pointer-events:none}.sc b{display:block;font-size:clamp(3rem,15vw,8.4rem);letter-spacing:-.02em}.sc span{display:block;font-size:1.2rem;font-weight:600;margin-top:8px;max-width:30ch}
+.sc.t{top:88px}.sc.b{bottom:7vh}.sc:first-of-type b{font-size:clamp(2.7rem,11.5vw,6.6rem)}
+.photo nav,.photo .sc{color:#fff;text-shadow:0 2px 22px #000b}.photo .stage:after{content:"";position:absolute;inset:0;background:linear-gradient(#000a,#0000 34%,#0000 62%,#000b)}
+.photo.rooms .stage:after{background:linear-gradient(#000d,#0009 26%,#0000 44%,#0000 60%,#000b)}.photo.rooms .sc,.photo.rooms nav{text-shadow:0 2px 18px #0009}
+.last{pointer-events:auto}.last .btn{margin-top:18px;font-size:1.1rem;padding:17px 28px;text-shadow:none}
+.bar{position:absolute;z-index:5;left:0;bottom:0;height:5px;background:var(--btn);width:0}
+.list{padding:72px 5vw;background:var(--paper);color:var(--pink)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 14px;margin-top:28px}
+.grid img{aspect-ratio:4/5;object-fit:cover;border-radius:var(--r2)}.grid h3{font-size:1.08rem;margin-top:10px;line-height:1.25}.grid p{font-size:.95rem}.grid b{display:block}
+.end{padding:72px 5vw 90px}.end p{margin:14px 0 24px;max-width:44ch}
+@media(min-width:820px){.grid{grid-template-columns:repeat(4,1fr);gap:22px}
+.photo canvas,.cake canvas{left:auto;right:0;width:46vw}.sc{right:50vw}.photo nav,.photo .sc{color:var(--ink);text-shadow:none!important}.photo .stage:after{display:none}.sc.t,.sc.b{top:24vh;bottom:auto}.sc b{font-size:clamp(3rem,7.4vw,8rem)}.sc:first-of-type b{font-size:clamp(2.6rem,5.8vw,6rem)}nav{right:46vw}}
 </style></head><body><div class="note">Sample by Viral Rebuilt. This shop is invented. <a href="index.html">Back to our work</a></div><div id="app"></div>
 <script>
-const k=new URLSearchParams(location.search).get('s')||'cake',s=SHOPS[k]||SHOPS.cake,b=document.body,st=b.style;b.className=k;document.title=s.name+' (sample website)';
-st.setProperty('--field',s.field);st.setProperty('--ink',s.ink);st.setProperty('--btn',s.btn);st.setProperty('--on',s.on);st.setProperty('--f','"'+s.font+'"');st.setProperty('--fw',k=='rooms'?500:400);
-st.setProperty('--r',{cake:'10px',cafe:'4px',sweets:'999px',rooms:'0',boutique:'2px'}[k]);st.setProperty('--pr',{sweets:'50%',boutique:'50% 50% 0 0/36% 36% 0 0'}[k]||'0');
-st.setProperty('--paper',{cake:'#fff',cafe:'#f7e6c4',sweets:'#fff4dc',rooms:'#fff',boutique:'#fff3e2'}[k]);st.setProperty('--pink',{cafe:'#12362f',boutique:'#5b0d2d'}[k]||s.ink);
-const app='app.html?s='+k,btn=`<a class="btn" href="${app}">${s.ask}</a>`,nav=`<nav><span class="logo">${s.name}</span>${btn}</nav>`;
-const top_=k=='cake'?`<div class="track"><div class="stick"><div class="t">${nav.replace('<nav>','<nav style="padding:14px 0 18px">')}<h1>${s.h}</h1><p>${s.sub}</p></div><canvas width="560" height="770" role="img" aria-label="A 3D red velvet cake that opens into its layers"></canvas>${s.parts.map(p=>`<span class="lab">${p}</span>`).join('')}</div></div>`
-:k=='rooms'?nav+`<div class="hero"><div><h1>${s.h}</h1><p>${s.sub}</p>${btn}</div><div class="ba"><img src="${s.before}" alt="Line drawing of a living room"><img class="a" src="${s.after}" alt="The same living room, finished"><input type="range" min="0" max="100" value="50" aria-label="Move between drawing and room"><i></i></div></div>`
-:nav+`<div class="hero"><div><h1>${s.h}</h1><p>${s.sub}</p>${btn}</div><div class="pic"><img src="${s.hero}" alt=""></div></div>`;
-document.getElementById('app').innerHTML=top_+`<section class="list"><h2>${s.list}</h2><div class="grid">${s.items.map(i=>`<div><img loading="lazy" src="${i[2]}" alt="${i[0]}"><h3>${i[0]}</h3><p>${i[3]}</p><b>${i[1]}</b></div>`).join('')}</div></section><section class="end"><h2>${s.ask}</h2><p>${s.end}</p>${btn}</section>`;
-if(k=='rooms'){const e=document.querySelector('.ba');e.querySelector('input').oninput=v=>e.style.setProperty('--x',v.target.value+'%')}
-if(k=='cake'){const N=40,c=document.querySelector('canvas'),x=c.getContext('2d'),t=document.querySelector('.track'),L=[...document.querySelectorAll('.lab')],im=[];let last=-1;
-const draw=()=>{const r=t.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),q=Math.min(1,p*1.2),f=Math.round(q*(N-1));let i=im[f];if(i&&i.complete&&i.naturalWidth&&f!=last){x.clearRect(0,0,560,770);x.drawImage(i,0,0);last=f}L.forEach((l,j)=>l.classList.toggle('on',p>.3+j*.2&&p<.5+j*.2+(j==2?.4:0)))};
-for(let i=0;i<N;i++){im[i]=new Image;im[i].onload=()=>requestAnimationFrame(draw);im[i].src='media/cake/'+String(i).padStart(2,'0')+'.webp?v=3'}addEventListener('scroll',()=>requestAnimationFrame(draw),{passive:true});addEventListener('resize',draw)}
+const k=new URLSearchParams(location.search).get('s')||'cake',s=SHOPS[k]||SHOPS.cake,b=document.body,st=b.style;b.className=k+(k=='cake'?'':' photo');document.title=s.name+' (sample website)';
+for(const[a,v]of[['--field',s.field],['--ink',s.ink],['--btn',s.btn],['--on',s.on],['--f','"'+s.font+'"'],['--fw',k=='rooms'?500:400],['--r',{cake:'10px',cafe:'4px',sweets:'999px',rooms:'0',boutique:'2px'}[k]],['--r2',{sweets:'24px',cake:'10px'}[k]||'2px'],['--paper',{cake:'#fff',cafe:'#f7e6c4',sweets:'#fff4dc',rooms:'#fff',boutique:'#fff3e2'}[k]],['--pink',{cafe:'#12362f',boutique:'#5b0d2d'}[k]||s.ink]])st.setProperty(a,v);
+const btn=`<a class="btn" href="app.html?s=${k}">${s.ask}</a>`,N=40,SC=[[s.h,s.sub,'t'],...s.scenes,[s.ask,s.end,k=='cake'?'t':'b']];
+document.getElementById('app').innerHTML=`<div class="track"><div class="stage"><canvas role="img" aria-label="${s.h}"></canvas><nav><span class="logo">${s.name}</span></nav>${SC.map((c,i)=>`<div class="sc ${c[2]}${i==SC.length-1?' last':''}"><b>${c[0]}</b><span>${c[1]}</span>${i==SC.length-1?btn:''}</div>`).join('').replace('<b>'+s.h+'</b>','<h1 style="font-size:inherit"><b>'+s.h+'</b></h1>')}<i class="bar"></i></div></div><section class="list"><h2>${s.list}</h2><div class="grid">${s.items.map(i=>`<div><img loading="lazy" src="${i[2]}" alt="${i[0]}"><h3>${i[0]}</h3><p>${i[3]}</p><b>${i[1]}</b></div>`).join('')}</div></section><section class="end"><h2>${s.ask}</h2><p>${s.end}</p>${btn}</section>`;
+// one eased loop drives film, words and bar. The film is flat where people read and fast between.
+const T=document.querySelector('.track'),C=document.querySelector('canvas'),X=C.getContext('2d'),W=[...document.querySelectorAll('.sc')],bar=document.querySelector('.bar'),im=[],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let p=0,t0=0,sig='';
+for(let i=0;i<N;i++){im[i]=new Image;im[i].src=`media/${s.film}/${String(i).padStart(2,'0')}.webp?v=7`}
+const table=[[0,0],[.10,.02],[.24,.26],[.36,.32],[.48,.56],[.60,.62],[.74,.94],[1,1]],film=x=>{for(let i=1;i<table.length;i++)if(x<=table[i][0]){const[a,b]=table[i-1],[c,d]=table[i];return b+(d-b)*(x-a)/(c-a)}return 1};
+const clamp=(v,a=0,z=1)=>Math.min(z,Math.max(a,v)),near=i=>{for(let d=0;d<N;d++)for(const j of[i-d,i+d])if(im[j]&&im[j].complete&&im[j].naturalWidth)return im[j]};
+function put(i,a){const m=near(i);if(!m)return;const w=C.width,h=C.height,mw=m.naturalWidth,mh=m.naturalHeight,phone=innerWidth<820;let r,x,y;if(k=='cake'){r=Math.min(w/mw,h*(phone?.68:.9)/mh);x=(w-mw*r)/2;y=phone?h-mh*r+h*.02:h*.06}else{r=Math.max(w/mw,h/mh);x=(w-mw*r)/2;y=(h-mh*r)*(k=='boutique'?.08:.5)}X.globalAlpha=a;X.drawImage(m,x,y,mw*r,mh*r)}
+function loop(t){const dt=Math.min(60,t-t0);t0=t;const r=T.getBoundingClientRect(),goal=clamp(-r.top/(r.height-innerHeight));p=calm?goal:p+(goal-p)*(1-Math.exp(-dt/110));if(Math.abs(goal-p)<.0004)p=goal;
+const d=Math.min(devicePixelRatio||1,2),w=Math.round(C.clientWidth*d),h=Math.round(C.clientHeight*d),f=film(p)*(N-1),g=[f.toFixed(2),w,h,near(Math.round(f))?.src].join();
+if(g!=sig){sig=g;if(C.width!=w||C.height!=h){C.width=w;C.height=h}const i=Math.floor(f),q=f-i;X.clearRect(0,0,w,h);if(k=='cake')put(Math.round(f),1);else{put(i,1);if(q>.05&&i<N-1)put(i+1,q)}X.globalAlpha=1;
+if(k=='rooms'){const o=Math.max(0,1-clamp((film(p)-.12)/.3));if(o>0)lines(w,h,o)}}
+const n=W.length;W.forEach((e,i)=>{const c=i/(n-1),z=1/(n-1),u=(p-c)/z,o=i==0?clamp(1.7-u*4):i==n-1?clamp((u+.42)*5):clamp((.46-Math.abs(u))*6);e.style.opacity=o;e.style.visibility=o?'visible':'hidden';e.style.transform=calm?'':`translateY(${(-u*46).toFixed(1)}px)`});bar.style.width=p*100+'%';requestAnimationFrame(loop)}
+// rooms: the picture starts as a drawing, made from the film itself
+const O=document.createElement('canvas'),Q=O.getContext('2d',{willReadFrequently:true});let lc='';
+function lines(w,h,o){const m=near(0);if(!m)return;const a=270,c=480;if(lc!=m.src){O.width=a;O.height=c;Q.drawImage(m,0,0,a,c);const D=Q.getImageData(0,0,a,c),d=D.data,g=new Float32Array(a*c);for(let i=0;i<g.length;i++)g[i]=d[i*4]*.3+d[i*4+1]*.6+d[i*4+2]*.1;for(let y=1;y<c-1;y++)for(let x=1;x<a-1;x++){const i=y*a+x,v=255-clamp((Math.hypot(g[i+1]-g[i-1],g[i+a]-g[i-a])-9)*7,0,215);d[i*4]=d[i*4+1]=d[i*4+2]=v}Q.putImageData(D,0,0);lc=m.src}
+const r=Math.max(w/a,h/c),x0=w*(1-o);X.save();X.beginPath();X.rect(x0,0,w-x0,h);X.clip();X.drawImage(O,(w-a*r)/2,(h-c*r)/2,a*r,c*r);X.restore();if(o<1){X.fillStyle=s.btn;X.fillRect(x0-3,0,6,h)}}
+requestAnimationFrame(loop);
 </script></body></html>
