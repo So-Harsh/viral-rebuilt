@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Sample website</title>
-<script src="shops.js?v=7"></script><script>document.write('<link rel="stylesheet" href="'+FONTS+'">')</script>
+<script src="shops.js?v=9"></script><script>document.write('<link rel="stylesheet" href="'+FONTS+'">')</script>
 <style>
 *{box-sizing:border-box;margin:0}body{font:400 17px/1.5 Figtree,Arial,sans-serif;color:var(--ink);background:var(--field)}
 h1,h2,.logo,.sc b{font-family:var(--f),Georgia,serif;font-weight:var(--fw,400);line-height:1.02;text-wrap:balance}h2{font-size:clamp(1.9rem,5vw,3.2rem)}img{display:block;width:100%}
@@ -28,7 +28,7 @@ const btn=`<a class="btn" href="app.html?s=${k}">${s.ask}</a>`,N=40,SC=[[s.h,s.s
 document.getElementById('app').innerHTML=`<div class="track"><div class="stage"><canvas role="img" aria-label="${s.h}"></canvas><nav><span class="logo">${s.name}</span></nav>${SC.map((c,i)=>`<div class="sc ${c[2]}${i==SC.length-1?' last':''}"><b>${c[0]}</b><span>${c[1]}</span>${i==SC.length-1?btn:''}</div>`).join('').replace('<b>'+s.h+'</b>','<h1 style="font-size:inherit"><b>'+s.h+'</b></h1>')}<i class="bar"></i></div></div><section class="list"><h2>${s.list}</h2><div class="grid">${s.items.map(i=>`<div><img loading="lazy" src="${i[2]}" alt="${i[0]}"><h3>${i[0]}</h3><p>${i[3]}</p><b>${i[1]}</b></div>`).join('')}</div></section><section class="end"><h2>${s.ask}</h2><p>${s.end}</p>${btn}</section>`;
 // one eased loop drives film, words and bar. The film is flat where people read and fast between.
 const T=document.querySelector('.track'),C=document.querySelector('canvas'),X=C.getContext('2d'),W=[...document.querySelectorAll('.sc')],bar=document.querySelector('.bar'),im=[],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let p=0,t0=0,sig='';
-for(let i=0;i<N;i++){im[i]=new Image;im[i].src=`media/${s.film}/${String(i).padStart(2,'0')}.webp?v=7`}
+for(let i=0;i<N;i++){im[i]=new Image;im[i].src=`media/${s.film}/${String(i).padStart(2,'0')}.webp?v=9`}
 const table=[[0,0],[.10,.02],[.24,.26],[.36,.32],[.48,.56],[.60,.62],[.74,.94],[1,1]],film=x=>{for(let i=1;i<table.length;i++)if(x<=table[i][0]){const[a,b]=table[i-1],[c,d]=table[i];return b+(d-b)*(x-a)/(c-a)}return 1};
 const clamp=(v,a=0,z=1)=>Math.min(z,Math.max(a,v)),near=i=>{for(let d=0;d<N;d++)for(const j of[i-d,i+d])if(im[j]&&im[j].complete&&im[j].naturalWidth)return im[j]};
 function put(i,a){const m=near(i);if(!m)return;const w=C.width,h=C.height,mw=m.naturalWidth,mh=m.naturalHeight,phone=innerWidth<820;let r,x,y;if(k=='cake'){r=Math.min(w/mw,h*(phone?.68:.9)/mh);x=(w-mw*r)/2;y=phone?h-mh*r+h*.02:h*.06}else{r=Math.max(w/mw,h/mh);x=(w-mw*r)/2;y=(h-mh*r)*(k=='boutique'?.08:.5)}X.globalAlpha=a;X.drawImage(m,x,y,mw*r,mh*r)}
